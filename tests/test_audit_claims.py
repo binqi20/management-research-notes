@@ -78,6 +78,13 @@ def report(**kwargs):
     return audit.combine_audit_result(**inputs)
 
 
+def test_mechanical_only_report_does_not_credit_a_configured_reader():
+    result = report(layer_2=None, auditor_model="gpt-6.2-astra")
+    assert result["layer_2"]["overall"] == "skipped"
+    assert result["auditor_model"] == "not_recorded"
+    assert result["audit_context"]["readers"] == []
+
+
 def test_valid_claims_and_non_gating_counts():
     data = payload()
     for status in ("UNVERIFIED", "CONTRADICTED"):

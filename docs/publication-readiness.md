@@ -26,8 +26,8 @@ Keep the review and its evidence private. Populate assertions only after actuall
   "pending_corrections": [],
   "writer_contexts": ["<known writer/repairer context id>"],
   "readers": {
-    "layer-2": {"context_id": "<holistic context>", "model": "gpt-6-astra"},
-    "claims-v1": {"context_id": "<claims context>", "model": "gpt-5.6-sol"}
+    "layer-2": {"context_id": "<holistic context>", "model": "gpt-6.2-astra"},
+    "claims-v1": {"context_id": "<claims context>", "model": "gpt-6.2-sol"}
   },
   "evidence": [
     {"path": "../numeric-review.json", "sha256": "<byte hash>"},

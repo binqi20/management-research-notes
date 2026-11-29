@@ -80,7 +80,7 @@ inspect the first block between the `---` fences). Check:
 
 Follow `docs/pipeline-runbook.md` Step 2.5 and the dated reader assignment in `docs/claims-verification.md`. Validate and complete numeric source adjudication first. Parent-generate the holistic prompt with `--prompt-only` and the claims prompt with `--claims-prompt-only` from the same frozen note and fitted source.
 
-Dispatch separate fresh blind contexts: holistic `gpt-6-astra` with `xhigh` effort; claims `gpt-6.1-sol` with `xhigh` effort. Verify actual model and effort before supplying analytical input; stop on mismatch or unavailability instead of silently substituting. These settings belong to the Codex dispatch, not the audit tool's generic `--auditor-model` flag. The Codex workflow uses OpenAI models only.
+Dispatch separate fresh blind contexts: holistic `gpt-6.2-astra` with `xhigh` effort; claims `gpt-6.2-sol` with `xhigh` effort. Verify actual model and effort before supplying analytical input; stop on mismatch or unavailability instead of silently substituting. These settings belong to the Codex dispatch, not the audit tool's generic `--auditor-model` flag. The Codex workflow uses OpenAI models only.
 
 After reading the complete returns and adjudicating coverage, disagreements and adverse claims against raw evidence, assemble the report:
 
@@ -150,7 +150,7 @@ wants non-default behavior, tell them to invoke `audit_note.py` directly:
 | `--dry-run`           | Do not write the audit JSON; just print the verdict   |
 | `--skip-layer-2`      | Layer 1 only; no subagent dispatch (fast)              |
 | `--force-layer-2`     | Run Layer 2 even if Layer 1 failed                     |
-| `--auditor-model <m>` | Override the Layer 2 auditor model; required for legacy Claude CLI use |
+| `--auditor-model <m>` | Select the legacy CLI model. Codex dispatch configures its readers separately. |
 | `--prompt-only`       | Print the Layer 2 prompt to stdout and exit (debug)    |
 
 ---

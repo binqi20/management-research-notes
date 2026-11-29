@@ -166,7 +166,27 @@ six string-valued keys shown above. Preserve note spelling and punctuation in
 `note_clause`; paraphrases are not verbatim. Coverage and semantic support are
 reviewed by the parent, not inferred from valid JSON.
 
+## Current model assignments
+
+Effective **2026-11-29** for newly assigned Synapse work. The parent sets the model and reasoning effort explicitly on each Codex worker.
+
+| Task | Model | Effort | Responsibility |
+|---|---|---|---|
+| Extraction, augmentation or authorized repair | `gpt-6.2-astra` | `xhigh` | Build a per-study evidence record and write the assigned note or correction. Record the actual writer model. |
+| Independent holistic review (Layer 2) | `gpt-6.2-astra` | `xhigh` | In a fresh context, judge each applicable prose field against rubric v3, including attribution, direction and qualifications. |
+| Independent claims verification (`claims-v1`) | `gpt-6.2-sol` | `xhigh` | In a separate fresh context, inventory the required atomic claims and bind each judgment to its note clause and source evidence. |
+
+The parent freezes inputs and compares the two returns against the original source. Keep the parent's dispositions separate from both readers' verdicts. Structural validation, numeric searches, report assembly and index generation run in Python.
+
+1. Start each worker with `fork_turns="none"`, its assigned `model` and `reasoning_effort="xhigh"`. Give it only a readiness instruction. Keep paper IDs, paths, drafts and analysis out of this first turn.
+2. From the worker's own runtime turn record, verify its context ID, model and effort. Save the bootstrap record and verification time. Stop on mismatch or unavailability. Any substitution requires explicit authorization.
+3. Supply the writer's bundle or the reader's blind prompt only after verification. Check the bundle's `extraction_model` against the verified writer. Generate both reader prompts parent-side from the same frozen note and fitted source. Keep prompt hashes, dispatch times, full returns and actual runtime receipts locally.
+
+`tools/prepare_paper.py --model` sets the writer stamp in the bundle. Codex dispatch selects the worker. `tools/audit_note.py` generates the two prompts and validates and assembles their returned JSON. It records each reader's actual model from its sidecar. The audit CLI's `--auditor-model` option does not configure either Codex worker or its effort. Use the literal model IDs and effort above. The Codex catalog also lists `ultra` as a reasoning effort.
+
 ## Reader assignment — effective 2026-10-14
+
+Historical assignment for reviews before 2026-11-29. For new work, use the [current model assignments](#current-model-assignments).
 
 The user approved these settings for future independent reviews. The later 2026-10-14 instruction raises holistic effort from `medium` to `xhigh`; it supersedes the earlier same-day assignment while preserving completed reviews and historical runtime stamps:
 
@@ -183,7 +203,7 @@ Set both model and reasoning effort explicitly in the Codex worker dispatch. Bef
 
 ## Parent assembly contract
 
-The claims reader is separate from the holistic reader and from every writer. Use the current reader assignment above; any authorized fallback must be recorded explicitly and still use separate fresh contexts. Both readers receive identical fitted source text through the audit tool's prompt modes. Run `check_numbers.py` first; adjudicate each zero-hit token against raw
+The claims reader is separate from the holistic reader and from every writer. Use the [current reader assignments](#current-model-assignments); any authorized fallback must be recorded explicitly and still use separate fresh contexts. Both readers receive identical fitted source text through the audit tool's prompt modes. Run `check_numbers.py` first; adjudicate each zero-hit token against raw
 lines before dispatch. Neither numeric matches nor reader agreement prove truth.
 
 Before assembly, the parent checks every reader disagreement and every UNVERIFIED

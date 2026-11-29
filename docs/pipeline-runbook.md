@@ -100,6 +100,8 @@ Runs `pdf_to_text.py` then `prepare_paper.py` per PDF, emitting one
 
 ## Step 2 — Extraction wave (≤3 workers with the current runtime; write notes only)
 
+Start each writer in a fresh context at `gpt-6.2-astra` / `xhigh`. Verify its own runtime and check the bundle's writer stamp before dispatching the extraction task, as specified in the [model assignments](claims-verification.md#current-model-assignments).
+
 Each agent reads, in order: `AGENTS.md` → `docs/extraction-prompt.md` →
 `index/topics.json` → its `incoming/_bundles/<paper_id>.bundle.txt`; writes exactly
 one `notes/<paper_id>.md`; then self-validates:
@@ -156,7 +158,7 @@ the identical fitted source, and writes `incoming/_audits/<paper_id>.claims.json
 under [`claims-verification.md`](claims-verification.md): every atomic claim
 in the three v3 fields, plus every direction, prescription and generalizability
 target in the six legacy fields. Its provenance additionally has
-`pass: "claims-v1"`. The [current reader assignment](claims-verification.md#reader-assignment--effective-2026-10-14), approved 2026-10-14, is `gpt-6-astra`/`xhigh` for (a) and `gpt-6.1-sol`/`xhigh` for (b). Set these explicitly in the Codex dispatch and verify actual model and effort from runtime metadata before supplying the analytical prompt. Stop on mismatch or unavailability; a fallback requires user authorization and a ledger entry. Earlier Astra/Sol assignments and completed reports remain historical.
+`pass: "claims-v1"`. The [current model assignments](claims-verification.md#current-model-assignments) specify Astra for holistic review and Sol for claims verification. Verify each worker's own runtime before supplying its analytical prompt. Stop on mismatch or unavailability. A fallback requires user authorization and a ledger entry.
 
 The parent checks coverage and adjudicates every disagreement and every
 UNVERIFIED or CONTRADICTED claim against the raw text before assembly, recording

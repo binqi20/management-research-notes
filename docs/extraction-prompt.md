@@ -435,7 +435,7 @@ source: "{source}"                      # e.g., NBS/2026-02
 pdf_path: "{pdf_path}"                  # from trusted metadata
 text_path: "{text_path}"                # from trusted metadata
 ingested_at: "{YYYY-MM-DD}"             # from trusted metadata
-extraction_model: "{model}"             # COPY VERBATIM from the bundle — controlled provenance field; current Codex default is gpt-6-astra (gpt-5.6-sol through batch 29)
+extraction_model: "{model}"             # COPY VERBATIM from the bundle — controlled provenance field; verify the bundle stamp against the assigned writer runtime
 extraction_version: "v3"                # v3 = adds Hypotheses / Data & Measures / Key Findings + their anchors
 
 paper_type: "{one of the 8 types}"
@@ -524,11 +524,10 @@ evidence:
 ### Forbidden behaviors
 
 - Do not change anything inside the trusted bibliographic block. This explicitly
-  includes `extraction_model`: copy the bundle's value verbatim. It records which
-  model the *pipeline* was configured for, not your own self-assessment. The
-  current Codex pipeline default is `gpt-6-astra` (`gpt-5.6-sol` through batch 29), but older bundles may carry
-  historical Claude model values; do not "correct" either direction while writing
-  a new note.
+  includes `extraction_model`: copy the bundle's value verbatim. The parent checks it against the verified writer
+  runtime before giving you the bundle. For new work the assigned writer is
+  `gpt-6.2-astra` at `xhigh`. If the stamp conflicts with the verified runtime,
+  stop and report the discrepancy before drafting. Preserve historical stamps.
 - Do not invent volumes, issues, or page numbers. If they are not in the trusted block,
   use `null` (frontmatter) or omit them (APA citation).
 - Do not write a "summary" or "key takeaways" section beyond the headings above.

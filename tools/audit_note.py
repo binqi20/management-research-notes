@@ -48,8 +48,8 @@ Options
                               extracted text, rubric, model, timestamp, and
                               dispatch mode.
     --force-layer-2           Run Layer 2 even if Layer 1 failed (debugging).
-    --auditor-model MODEL     Override the auditor model recorded in reports.
-                              The default is the Codex external-audit model.
+    --auditor-model MODEL     Select a model for the legacy CLI dispatcher.
+                              External verdicts supply their own model provenance.
                               The legacy Claude CLI path requires an explicit
                               Claude model such as claude-opus-4-6.
 
@@ -101,7 +101,7 @@ AUDITS_DIR = SYNAPSE_ROOT / "incoming" / "_audits"
 FLAGGED_DIR = SYNAPSE_ROOT / "incoming" / "_flagged"
 RUBRIC_PATH = SYNAPSE_ROOT / "docs" / "audit-rubric.md"
 CLAIMS_TASK_PATH = SYNAPSE_ROOT / "docs" / "claims-verification.md"
-DEFAULT_AUDITOR_MODEL = "gpt-5.6-sol"
+DEFAULT_AUDITOR_MODEL = "not_recorded"  # External readers supply their actual model in provenance.
 AUDIT_VERSION = "v1"
 # New audits use the current rubric; historical reports keep their original stamps.
 RUBRIC_VERSION = "v3"
@@ -962,10 +962,8 @@ def dispatch_auditor_via_cli(prompt: str, auditor_model: str) -> str:
     """
     if not auditor_model.startswith("claude-"):
         raise RuntimeError(
-            "The default Synapse auditor model is now GPT-5.6 Sol and must be run "
-            "through an independent Codex external-audit JSON path. To use the "
-            "legacy Claude CLI dispatcher, pass an explicit Claude model such "
-            "as --auditor-model claude-opus-4-6."
+            "Dispatch the independent readers in Codex, then pass --layer-2-json "
+            "and --claims-json to assemble their results. Use --skip-layer-2 for a mechanical check."
         )
 
     cmd = ["claude", "--print", "--model", auditor_model]
@@ -1308,7 +1306,7 @@ def combine_audit_result(
         "paper_id": paper_id,
         "audit_version": AUDIT_VERSION,
         "audited_at": now,
-        "auditor_model": auditor_model,
+        "auditor_model": auditor_model if layer_2 is not None else "not_recorded",
         "rubric_version": rubric_version,
         "input_hashes": {
             "note_sha256": note_sha256,
@@ -1402,7 +1400,7 @@ def main() -> int:
     parser.add_argument("--force-layer-2", action="store_true",
                         help="run Layer 2 even if Layer 1 failed (debugging only)")
     parser.add_argument("--auditor-model", default=DEFAULT_AUDITOR_MODEL,
-                        help=f"auditor model (default: {DEFAULT_AUDITOR_MODEL})")
+                        help="legacy CLI model override; Codex reader models come from external verdicts")
     args = parser.parse_args()
     if args.claims_json is not None and (
         args.layer_2_json is None or args.skip_layer_2

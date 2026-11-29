@@ -4,14 +4,14 @@ ingest_batch.py — walk a folder of PDFs and run the deterministic half of the
 ingestion pipeline for each one: extract text, look up trusted bibliographic
 metadata from the manifest, and emit an extraction bundle in incoming/_bundles/.
 
-This does NOT run the LLM extraction itself — that step is driven from a Claude
-Code session which reads each bundle, applies the canonical extraction prompt at
+This does NOT run the LLM extraction itself — that step is driven from a Codex
+session which reads each bundle, applies the canonical extraction prompt at
 docs/extraction-prompt.md, and writes notes/<paper_id>.md.
 
 Usage:
   python tools/ingest_batch.py library/NBS/2026-02/pdfs
   python tools/ingest_batch.py library/NBS/2026-02/pdfs --skip-text
-  python tools/ingest_batch.py library/AMJ/vol-57-no-1/pdfs --model claude-fable-5
+  python tools/ingest_batch.py library/AMJ/vol-57-no-1/pdfs --model gpt-6.2-astra
 
 Flags:
   --skip-text     Skip pdf_to_text.py (useful if text/ is already populated).
@@ -114,7 +114,7 @@ def main() -> int:
 
     print(f"\nbundles ready: {ok}  failed: {fail}  skipped: {skipped}  total PDFs: {len(pdfs)}")
     print(f"bundles in: {BUNDLES.relative_to(SYNAPSE_ROOT)}")
-    print("\nNext: open each bundle in a Claude Code session and produce the note.")
+    print("\nNext: verify each Codex writer runtime and bundle stamp before supplying the bundle.")
     return 0 if fail == 0 else 1
 
 

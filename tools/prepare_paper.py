@@ -2,7 +2,7 @@
 """
 prepare_paper.py — given a PDF inside the canonical library/ layout, look up the
 trusted bibliographic metadata from the source's manifest.tsv and emit an extraction
-bundle that the extraction agent (Codex / GPT-5.6 Sol by default) will read to
+bundle that the extraction agent (Codex / GPT-6.2 Astra by default) will read to
 produce the note.
 
 The bundle is a single text file in incoming/_bundles/<paper_id>.bundle.txt and
@@ -40,7 +40,7 @@ BUNDLES_DIR = SYNAPSE_ROOT / "incoming" / "_bundles"
 NOTES_DIR = SYNAPSE_ROOT / "notes"
 PROMPT_PATH = SYNAPSE_ROOT / "docs" / "extraction-prompt.md"
 
-EXTRACTION_MODEL = "gpt-5.6-sol"  # current Codex model; other runtimes override via --model
+EXTRACTION_MODEL = "gpt-6.2-astra"  # Bundle stamp. Verify the writer runtime before use.
 EXTRACTION_VERSION = "v3"  # v3 = adds Hypotheses / Data & Measures / Key Findings; must match docs/extraction-prompt.md
 
 
@@ -251,8 +251,8 @@ def find_frozen_paper_id(source: str, issue: str, doi_full: str) -> str | None:
 def main() -> int:
     args = sys.argv[1:]
     # --model overrides the extraction_model stamped into the bundle. The
-    # default stays the Codex pipeline model; other runtimes (e.g. Claude Code)
-    # pass their actual model so provenance stays truthful — the v0.19.1 /
+    # parent matches the stamp to the verified writer before dispatch. An
+    # authorized override records the actual model — the v0.19.1 /
     # v0.23.1 releases were both after-the-fact corrections of this exact
     # field, caused by a hardcoded default disagreeing with the model that ran.
     model = EXTRACTION_MODEL

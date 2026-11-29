@@ -57,7 +57,7 @@ byte-identical):
    augmented_model: "<the model actually running this augmentation>"
    augmented_at: "<YYYY-MM-DD>"
    ```
-   Never claim a model that did not run. `extraction_model` stays UNCHANGED —
+   Use the verified writer runtime from the [current model assignments](claims-verification.md#current-model-assignments) for new augmentations. `extraction_model` stays UNCHANGED —
    it truthfully records who wrote the six original prose fields.
 
 ## Paper-type rules for the delta

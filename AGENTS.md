@@ -110,7 +110,7 @@ close-agent operation in this runtime; completed threads may still occupy slots.
 Never reuse a writer or repairer context as a reader or silently substitute a
 model. The parent assembles reports and rebuilds indexes.
 
-**Reader assignment — 2026-10-14:** future claims readers use `gpt-6.1-sol` with `xhigh` effort; holistic readers use `gpt-6-astra` with `xhigh` effort. Follow the [dispatch and runtime-verification contract](docs/claims-verification.md#reader-assignment--effective-2026-10-14). These settings do not restamp historical reports or authorize a new batch.
+**Model assignments effective 2026-11-29.** Use `gpt-6.2-astra` for extraction, authorized repairs and independent holistic review. Use `gpt-6.2-sol` for independent claims verification. Each worker runs at `xhigh` in a fresh context. Verify its own runtime turn before supplying paper input. See the [role table and dispatch procedure](docs/claims-verification.md#current-model-assignments).
 
 ---
 

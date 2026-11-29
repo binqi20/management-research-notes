@@ -187,7 +187,7 @@ failures to the user** before proceeding.
 
 ## Step 2 — Extract notes in parallel batches
 
-For every bundle produced in step 1, dispatch one extraction worker for that paper. Follow `AGENTS.md` §4.1: at most three active workers, or the lower live cap. Read and record every completed return before the next dispatch; do not assume completed contexts free a slot. Reduce concurrency on a cap error while preserving writer/reader independence.
+For each bundle, start an extraction worker with `fork_turns="none"`, `model="gpt-6.2-astra"` and `reasoning_effort="xhigh"`. Verify its own runtime turn and the bundle stamp before supplying the paper assignment. See the [current model assignments](../../docs/claims-verification.md#current-model-assignments). Limit concurrency to three active workers or the lower live cap (`AGENTS.md` §4.1). Read and record every completed return before the next dispatch; do not assume completed contexts free a slot. Reduce concurrency on a cap error while preserving writer/reader independence.
 
 Extraction agents write notes only. They must not run the semantic Layer 2 audit
 on their own work, and they must not produce the external Layer 2 JSON. The
@@ -256,7 +256,7 @@ Use the following prompt template for each dispatch, filling in `<PAPER_ID>`:
 
 Follow the current `docs/pipeline-runbook.md` Step 2.5 and `docs/claims-verification.md` reader assignment. After validation and numeric preflight, the parent adjudicates every zero-hit and glyph candidate against raw evidence, then generates both prompts from the frozen note and the same fitted source.
 
-Use fresh blind contexts separate from each other and every writer/repairer: holistic `gpt-6-astra` with `xhigh` effort; claims `gpt-6.1-sol` with `xhigh` effort (user assignment, 2026-10-14). Set model and effort explicitly in the Codex dispatch and verify actual runtime turn metadata before supplying the analytical prompt. Stop on mismatch or unavailability; a fallback needs user authorization. Keep at most three active workers, or the lower live cap, and read each completed return before the next dispatch.
+Use fresh blind contexts separate from each other and every writer/repairer: holistic `gpt-6.2-astra` with `xhigh` effort; claims `gpt-6.2-sol` with `xhigh` effort (effective 2026-11-29). Set model and effort explicitly in the Codex dispatch and verify actual runtime turn metadata before supplying the analytical prompt. Stop on mismatch or unavailability; a fallback needs user authorization. Keep at most three active workers, or the lower live cap, and read each completed return before the next dispatch.
 
 Generate the holistic prompt with `python tools/audit_note.py notes/<PAPER_ID>.md --prompt-only` and the claims prompt with `--claims-prompt-only`. Preserve prompts locally, their hashes, complete returns and runtime records. Readers write only their assigned `.layer2.json` or `.claims.json` with the required provenance; neither reader assembles the official report or changes the note.
 
