@@ -9,11 +9,11 @@ This is the entry point for agents reading, querying or contributing to Manageme
 ## 1. What this repository is
 
 **Management Research Notes** is a file-based academic knowledge base of
-**1,347 curated notes** on scholarly publications in management and business
-sustainability research. The current v0.90.0 main-branch snapshot contains 272
+**1,358 curated notes** on scholarly publications in management and business
+sustainability research. The current v0.91.0 main-branch snapshot contains 272
 Network for Business Sustainability notes (2025-12, 2026-01, 2026-02)
-and 1,075 Academy of Management Journal issue-batch notes across 86 issues
-(vol. 55 nos. 4–6, all issues of vols. 56–68, and vol. 69 nos. 1–5). Every note is a single Markdown
+and 1,086 Academy of Management Journal issue-batch notes across 87 issues
+(vol. 55 nos. 3–6, all issues of vols. 56–68, and vol. 69 nos. 1–5). Every note is a single Markdown
 file with YAML frontmatter and a structured Markdown body. The repository
 is MIT licensed; individual PDFs are not redistributed.
 
@@ -126,7 +126,9 @@ The [current analysis workflow](docs/analysis-workflow.md) distinguishes mechani
 
 The [preserved homepage audit history](FAITHFULNESS-AUDIT.md) and [release records](docs/releases/) provide the dated disclosures. The existing status records below remain unchanged.
 
-**Current review status — v0.90.0, 2026-12-02.** AMJ Volume 55, Issue 4 (August 2012) adds 11 V3 notes, including Jason A. Colquitt’s editorial on plagiarism screening. Final holistic reviews recorded 97 SUPPORTED and two PARTIAL judgments. Claims reviews recorded 1,247 SUPPORTED and ten UNVERIFIED. All twelve reservations concern Colquitt and have separate source adjudications. Eight precision edits affected seven fields in four papers. Both readers reviewed each corrected draft afresh. All 11 publication-evidence checks passed and all 77 bibliographic fields matched. Ten notes passed structural validation. Smets and colleagues retain the approved Practical Implication wording and the validator’s exit 1. SQLite, CSV and BibTeX each contain 1,347 records (61 V1, 210 V2 and 1,076 V3). See the [issue release and correction record](docs/releases/v0.90.0.md).
+**Current review status — v0.91.0, 2026-12-03.** AMJ Volume 55, Issue 3 (June 2012) adds 11 V3 notes, including Pratima (Tima) Bansal and Kevin Corley’s editorial on qualitative research. Final holistic reviews recorded 99 SUPPORTED judgments. Claims reviews recorded 1,651 SUPPORTED and one UNVERIFIED. The reservation concerns Sleesman and colleagues’ Future Research section and has a separate source adjudication. Nine precision edits affected eight fields in five papers. Both readers reviewed each corrected version afresh. All 11 structural validations and publication-evidence checks passed. Of 77 bibliographic comparisons, 76 matched. The editorial retains the approved printed title and the failed Crossref title check. SQLite, CSV and BibTeX each contain 1,358 records (61 V1, 210 V2 and 1,087 V3). See the [issue release and correction record](docs/releases/v0.91.0.md).
+
+**Published review status — v0.90.0, 2026-12-02.** AMJ Volume 55, Issue 4 (August 2012) adds 11 V3 notes, including Jason A. Colquitt’s editorial on plagiarism screening. Final holistic reviews recorded 97 SUPPORTED and two PARTIAL judgments. Claims reviews recorded 1,247 SUPPORTED and ten UNVERIFIED. All twelve reservations concern Colquitt and have separate source adjudications. Eight precision edits affected seven fields in four papers. Both readers reviewed each corrected draft afresh. All 11 publication-evidence checks passed and all 77 bibliographic fields matched. Ten notes passed structural validation. Smets and colleagues retain the approved Practical Implication wording and the validator’s exit 1. SQLite, CSV and BibTeX each contain 1,347 records (61 V1, 210 V2 and 1,076 V3). See the [issue release and correction record](docs/releases/v0.90.0.md).
 
 **Published review status — v0.89.0, 2026-11-30.** AMJ Volume 55, Issue 5 (October 2012) adds 11 V3 notes, including Gerard George’s editorial. Final independent reviews recorded 99 SUPPORTED holistic judgments and 1,227 SUPPORTED claims. Nine precision corrections affected nine fields across six papers. Every corrected draft received two fresh independent reviews. All 11 notes passed structural validation and the publication-evidence checks. Ten notes matched all seven bibliographic fields. George’s approved title-format exception preserves the publisher’s title and the failed Crossref title checks. SQLite, CSV and BibTeX each contain 1,336 records (61 V1, 210 V2 and 1,065 V3). See the [issue release and correction record](docs/releases/v0.89.0.md).
 
@@ -520,7 +522,7 @@ numeric-check policy does not retrospectively restamp older reports.
 - **Citing the underlying paper:** Use the APA citation block at the bottom of each note's body. That's the canonical citation; the DOI is in the frontmatter and is machine-verifiable via CrossRef.
 - **Citing this knowledge base as a research tool:** If your agent or application uses Management Research Notes as a retrieval source, please cite the repository itself:
 
-> Tang, B. (2026). *Management Research Notes: A File-Based Academic Knowledge Base for Management and Business Sustainability Research* (Version 0.90.0) [Software]. GitHub. https://github.com/binqi20/management-research-notes/releases/tag/v0.90.0
+> Tang, B. (2026). *Management Research Notes: A File-Based Academic Knowledge Base for Management and Business Sustainability Research* (Version 0.91.0) [Software]. GitHub. https://github.com/binqi20/management-research-notes/releases/tag/v0.91.0
 
 See [`CITATION.cff`](CITATION.cff) for machine-readable citation metadata. DOI [10.5281/zenodo.19564336](https://doi.org/10.5281/zenodo.19564336) identifies the original v0.1.0 archive. Cite that archive separately when it is the version used.
 
