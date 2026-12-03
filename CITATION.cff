@@ -7,10 +7,10 @@ authors:
     given-names: "Binqi"
     orcid: "https://orcid.org/0000-0002-5095-3710"
 repository-code: "https://github.com/binqi20/management-research-notes"
-url: "https://github.com/binqi20/management-research-notes/releases/tag/v0.91.0"
+url: "https://github.com/binqi20/management-research-notes/releases/tag/v0.92.0"
 license: MIT
 date-released: "2026-12-03"
-version: "0.91.0"
+version: "0.92.0"
 # DOI 10.5281/zenodo.19564336 identifies the original v0.1.0 archive,
 # not this release. The README links that historical archive separately.
 keywords:
@@ -31,6 +31,8 @@ keywords:
   - ai agents
 abstract: >-
   Management Research Notes is a management and business sustainability research library for literature discovery, comparison and return to original publications. Structured Markdown notes combine bibliographic metadata, analytic summaries and source references; V3 notes add hypotheses/propositions, data and measures, and key findings. The notes cover empirical studies, editorials, conceptual papers and reviews. A Python pipeline derives SQLite/FTS5, CSV and BibTeX views. The current AI-assisted workflow combines mechanical checks, independent holistic and claims reviews, and source-based adjudication. Evidence anchors support traceability but do not certify every claim. Review coverage and exceptions vary by version; dated records below preserve those distinctions. Verify substantive claims against the original publications.
+  Version 0.92.0 (2026-12-03). AMJ Volume 55, Issue 2 (April 2012) adds 11 V3 notes, including Marta Geletkanycz and Bennett J. Tepper’s editorial on discussing research implications. Final holistic reviews recorded 99 SUPPORTED judgments and final claims reviews recorded 1,530 SUPPORTED judgments. Eight precision edits affected seven fields in five papers. Each corrected version received two fresh independent reviews. All 11 structural validations and publication-evidence checks passed. Of 77 bibliographic comparisons, 76 matched. The editorial retains its approved publisher title and the failed Crossref title check. SQLite, CSV and BibTeX each contain 1,369 records (61 V1, 210 V2 and 1,098 V3). The detailed release record is docs/releases/v0.92.0.md.
+
   Version 0.91.0 (2026-12-03). AMJ Volume 55, Issue 3 (June 2012) adds 11 V3 notes, including Pratima (Tima) Bansal and Kevin Corley’s editorial on qualitative research. Final holistic reviews recorded 99 SUPPORTED judgments. Claims reviews recorded 1,651 SUPPORTED and one UNVERIFIED. The reservation concerns Sleesman and colleagues’ Future Research section and has a separate source adjudication. Nine precision edits affected eight fields in five papers. Both readers reviewed each corrected version afresh. All 11 structural validations and publication-evidence checks passed. Of 77 bibliographic comparisons, 76 matched. The editorial retains the approved printed title and the failed Crossref title check. SQLite, CSV and BibTeX each contain 1,358 records (61 V1, 210 V2 and 1,087 V3). The detailed release record is docs/releases/v0.91.0.md.
 
   Version 0.90.0 (2026-12-02). AMJ Volume 55, Issue 4 (August 2012) adds 11 V3 notes, including Jason A. Colquitt’s editorial on plagiarism screening. Final holistic reviews recorded 97 SUPPORTED and two PARTIAL judgments. Claims reviews recorded 1,247 SUPPORTED and ten UNVERIFIED. All twelve reservations concern Colquitt and have separate source adjudications. Eight precision edits affected seven fields in four papers. Both readers reviewed each corrected draft afresh. All 11 publication-evidence checks passed and all 77 bibliographic fields matched. Ten notes passed structural validation. Smets and colleagues retain the approved Practical Implication wording and the validator’s exit 1. SQLite, CSV and BibTeX each contain 1,347 records (61 V1, 210 V2 and 1,076 V3). The detailed release record is docs/releases/v0.90.0.md.
@@ -1063,9 +1065,9 @@ abstract: >-
   Ong, Xu) and served as the standalone validation of the
   extraction_model verbatim fix in docs/extraction-prompt.md; 13/13
   Layer 1 first-try PASS, 13/13 Layer 2 PASS with 0 PARTIAL — the third
-  perfectly-clean batch. The current v0.91.0 snapshot contains 1,358 curated
+  perfectly-clean batch. The current v0.92.0 snapshot contains 1,369 curated
   notes: 272 from the Network for Business Sustainability monthly digests
-  and 1,086 AMJ issue-batch notes across 87 issues covering vol. 55 nos. 3–6,
+  and 1,097 AMJ issue-batch notes across 88 issues covering vol. 55 nos. 2–6,
   all issues of vols. 56–68, and vol. 69 nos. 1–5. The historical v0.70.0 stored reports recorded 1,167/1,167
   PASS with zero UNSUPPORTED or CONTRADICTED verdicts. Those release-time
   labels do not describe the subsequent V1 and AMJ reviews summarized above;
